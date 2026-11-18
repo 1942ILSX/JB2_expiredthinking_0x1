@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "jbrowse_demo": {
+      "command": "./.venv/bin/python",
+      "args": [
+        "-m",
+        "jbrowse_demo.mcp_server"
+      ]
+    }
+  }
+}

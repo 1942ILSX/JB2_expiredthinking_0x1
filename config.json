@@ -1,0 +1,173 @@
+{
+  "configuration": {
+    "disableAnalytics": true
+  },
+  "plugins": [
+    {
+      "name": "AgentDemo",
+      "umdUrl": "http://127.0.0.1:8765/bridge/AgentDemo.umd.js"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "demo",
+      "displayName": "Synthetic demo reference \u2014 not human data",
+      "sequence": {
+        "type": "ReferenceSequenceTrack",
+        "trackId": "reference",
+        "adapter": {
+          "type": "IndexedFastaAdapter",
+          "fastaLocation": {
+            "uri": "http://127.0.0.1:8765/data/ref.fa",
+            "locationType": "UriLocation"
+          },
+          "faiLocation": {
+            "uri": "http://127.0.0.1:8765/data/ref.fa.fai",
+            "locationType": "UriLocation"
+          }
+        }
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "type": "AlignmentsTrack",
+      "trackId": "A",
+      "name": "Sample A reads",
+      "assemblyNames": [
+        "demo"
+      ],
+      "adapter": {
+        "type": "BamAdapter",
+        "bamLocation": {
+          "uri": "http://127.0.0.1:8765/data/A.bam",
+          "locationType": "UriLocation"
+        },
+        "index": {
+          "location": {
+            "uri": "http://127.0.0.1:8765/data/A.bam.bai",
+            "locationType": "UriLocation"
+          },
+          "indexType": "BAI"
+        },
+        "sequenceAdapter": {
+          "type": "IndexedFastaAdapter",
+          "fastaLocation": {
+            "uri": "http://127.0.0.1:8765/data/ref.fa",
+            "locationType": "UriLocation"
+          },
+          "faiLocation": {
+            "uri": "http://127.0.0.1:8765/data/ref.fa.fai",
+            "locationType": "UriLocation"
+          }
+        }
+      }
+    },
+    {
+      "type": "AlignmentsTrack",
+      "trackId": "B",
+      "name": "Sample B reads",
+      "assemblyNames": [
+        "demo"
+      ],
+      "adapter": {
+        "type": "BamAdapter",
+        "bamLocation": {
+          "uri": "http://127.0.0.1:8765/data/B.bam",
+          "locationType": "UriLocation"
+        },
+        "index": {
+          "location": {
+            "uri": "http://127.0.0.1:8765/data/B.bam.bai",
+            "locationType": "UriLocation"
+          },
+          "indexType": "BAI"
+        },
+        "sequenceAdapter": {
+          "type": "IndexedFastaAdapter",
+          "fastaLocation": {
+            "uri": "http://127.0.0.1:8765/data/ref.fa",
+            "locationType": "UriLocation"
+          },
+          "faiLocation": {
+            "uri": "http://127.0.0.1:8765/data/ref.fa.fai",
+            "locationType": "UriLocation"
+          }
+        }
+      }
+    },
+    {
+      "type": "AlignmentsTrack",
+      "trackId": "broken",
+      "name": "Deliberately broken track (test)",
+      "assemblyNames": [
+        "demo"
+      ],
+      "adapter": {
+        "type": "BamAdapter",
+        "bamLocation": {
+          "uri": "http://127.0.0.1:8765/data/missing.bam",
+          "locationType": "UriLocation"
+        },
+        "index": {
+          "location": {
+            "uri": "http://127.0.0.1:8765/data/missing.bam.bai",
+            "locationType": "UriLocation"
+          },
+          "indexType": "BAI"
+        },
+        "sequenceAdapter": {
+          "type": "IndexedFastaAdapter",
+          "fastaLocation": {
+            "uri": "http://127.0.0.1:8765/data/ref.fa",
+            "locationType": "UriLocation"
+          },
+          "faiLocation": {
+            "uri": "http://127.0.0.1:8765/data/ref.fa.fai",
+            "locationType": "UriLocation"
+          }
+        }
+      }
+    },
+    {
+      "type": "VariantTrack",
+      "trackId": "variants",
+      "name": "Synthetic candidate SNVs",
+      "assemblyNames": [
+        "demo"
+      ],
+      "adapter": {
+        "type": "VcfTabixAdapter",
+        "vcfGzLocation": {
+          "uri": "http://127.0.0.1:8765/data/variants.vcf.gz",
+          "locationType": "UriLocation"
+        },
+        "index": {
+          "location": {
+            "uri": "http://127.0.0.1:8765/data/variants.vcf.gz.tbi",
+            "locationType": "UriLocation"
+          },
+          "indexType": "TBI"
+        }
+      }
+    }
+  ],
+  "defaultSession": {
+    "name": "JBrowse Agent Micro Demo",
+    "views": [
+      {
+        "id": "agent-demo-view",
+        "type": "LinearGenomeView",
+        "init": {
+          "assembly": "demo",
+          "loc": "chrDemo:800-2200",
+          "tracks": [
+            "A",
+            "B",
+            "variants"
+          ]
+        }
+      }
+    ]
+  }
+}
