@@ -145,3 +145,9 @@ For the synthetic backend, the direct client defaults to port 8765. Run `.venv/b
 Run the Python regression checks with `.venv/bin/python -m pytest -q`. For the JavaScript bridge checks, install Node.js if needed (`brew install node`), then run `node bridge/test_bridge.cjs`. The four synthetic acceptance cases and the public-data results are recorded in [VALIDATION.md](VALIDATION.md).
 
 For a foreground synthetic backend, run `./scripts/start.sh` with port 8765 free and stop it with Ctrl+C. To deliberately regenerate the synthetic data, run `.venv/bin/python -m jbrowse_demo.fixtures`. To recreate the original synthetic view, close its Desktop window and run `.venv/bin/python scripts/make_jbrowse_config.py --output demo.jbrowse`. This replaces the saved synthetic session.
+
+## License
+
+Licensed under the [GNU Affero General Public License v3.0 only (AGPL-3.0-only)](LICENSE).
+
+Copyright (c) 2026 迷迭香的终端
